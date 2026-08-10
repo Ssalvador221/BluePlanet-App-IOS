@@ -1,0 +1,8 @@
+# Xcode
+.DS_Store
+xcuserdata/
+*.xccheckout
+*.xcscmblueprint
+
+# GoogleService-Info.plist contains Firebase API keys/config, must not be committed
+GoogleService-Info.plist
