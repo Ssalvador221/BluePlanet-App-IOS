@@ -6,12 +6,21 @@
 //
 
 import SwiftUI
+import FirebaseCore
 
 @main
 struct blueplanet_iosApp: App {
+    @State private var container: AppContainer
+
+    init() {
+        FirebaseApp.configure()
+        _container = State(initialValue: AppContainer())
+    }
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            AppNavigationView()
+                .environment(container)
         }
     }
 }
