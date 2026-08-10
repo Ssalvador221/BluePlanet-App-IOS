@@ -1,4 +1,3 @@
-// blueplanet_iosTests/Core/AppErrorTests.swift
 import Testing
 @testable import blueplanet_ios
 
@@ -17,5 +16,9 @@ struct AppErrorTests {
 
     @Test func unknownWrapsUnderlyingMessage() {
         #expect(AppError.unknown("boom").errorDescription == "Algo deu errado: boom")
+    }
+
+    @Test func networkErrorHasPortugueseMessage() {
+        #expect(AppError.networkError.errorDescription == "Sem conexão com a internet. Tente novamente.")
     }
 }

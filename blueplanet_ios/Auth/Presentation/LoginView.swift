@@ -3,10 +3,12 @@ import SwiftUI
 struct LoginView: View {
     @State private var viewModel: LoginViewModel
     private let onNavigateToRegister: () -> Void
+    private let onLoginSuccess: () -> Void
 
-    init(viewModel: LoginViewModel, onNavigateToRegister: @escaping () -> Void) {
+    init(viewModel: LoginViewModel, onNavigateToRegister: @escaping () -> Void, onLoginSuccess: @escaping () -> Void) {
         self._viewModel = State(initialValue: viewModel)
         self.onNavigateToRegister = onNavigateToRegister
+        self.onLoginSuccess = onLoginSuccess
     }
 
     var body: some View {
@@ -44,12 +46,17 @@ struct LoginView: View {
                 }
             }
             .buttonStyle(.borderedProminent)
-            .disabled(viewModel.email.isEmpty || viewModel.password.isEmpty)
+            .disabled(viewModel.email.isEmpty || viewModel.password.isEmpty || viewModel.state.isLoading)
 
             Button("Criar conta", action: onNavigateToRegister)
                 .buttonStyle(.plain)
         }
         .padding()
+        .onChange(of: viewModel.state.isSuccess) { _, isSuccess in
+            if isSuccess {
+                onLoginSuccess()
+            }
+        }
     }
 }
 
@@ -59,6 +66,7 @@ struct LoginView: View {
     }
     return LoginView(
         viewModel: LoginViewModel(loginUseCase: LoginUseCase(repository: PreviewAuthRepository())),
-        onNavigateToRegister: {}
+        onNavigateToRegister: {},
+        onLoginSuccess: {}
     )
 }

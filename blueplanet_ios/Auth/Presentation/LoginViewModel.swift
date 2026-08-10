@@ -1,5 +1,6 @@
 import Observation
 
+@MainActor
 @Observable
 final class LoginViewModel {
     var email: String = ""

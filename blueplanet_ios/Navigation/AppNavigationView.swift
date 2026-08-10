@@ -10,6 +10,9 @@ struct AppNavigationView: View {
                 viewModel: LoginViewModel(loginUseCase: container.loginUseCase),
                 onNavigateToRegister: {
                     // TODO: navegar para RegisterView quando ela existir
+                },
+                onLoginSuccess: {
+                    // TODO: navegar para o Feed quando ele existir
                 }
             )
         }

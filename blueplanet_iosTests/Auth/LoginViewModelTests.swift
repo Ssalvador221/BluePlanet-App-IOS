@@ -1,10 +1,11 @@
 import Testing
 @testable import blueplanet_ios
 
-// NOTE: estes testes vão crashar (fatalError) até LoginViewModel.login() ser
-// implementado de verdade — isso é esperado, é o "molde" a ser preenchido.
-// Não rode com `xcodebuild test` até implementar login(); até lá, valide o
-// scaffold só com `xcodebuild build` (compilação).
+// Estes testes ficam desabilitados (.disabled) até LoginUseCase.execute() e
+// LoginViewModel.login() serem implementados de verdade — hoje ambos são
+// "moldes" com fatalError. Remova o trait .disabled de cada teste conforme
+// for preenchendo a lógica real.
+@MainActor
 struct LoginViewModelTests {
     final class FakeAuthRepository: AuthRepository {
         var shouldSucceed = true
@@ -16,7 +17,8 @@ struct LoginViewModelTests {
         }
     }
 
-    @Test func loginSuccessUpdatesStateToSuccess() async {
+    @Test(.disabled("LoginUseCase.execute() e LoginViewModel.login() ainda são moldes (fatalError) — habilite depois de implementá-los"))
+    func loginSuccessUpdatesStateToSuccess() async {
         let viewModel = LoginViewModel(
             loginUseCase: LoginUseCase(repository: FakeAuthRepository())
         )
@@ -31,7 +33,8 @@ struct LoginViewModelTests {
         }
     }
 
-    @Test func loginFailureUpdatesStateToError() async {
+    @Test(.disabled("LoginUseCase.execute() e LoginViewModel.login() ainda são moldes (fatalError) — habilite depois de implementá-los"))
+    func loginFailureUpdatesStateToError() async {
         let repository = FakeAuthRepository()
         repository.shouldSucceed = false
         let viewModel = LoginViewModel(loginUseCase: LoginUseCase(repository: repository))
