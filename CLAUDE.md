@@ -19,22 +19,22 @@ Scheme: `blueplanet_ios`. No CocoaPods/SPM dependencies are configured.
 
 Build:
 ```
-xcodebuild -project blueplanet_ios.xcodeproj -scheme blueplanet_ios -destination 'platform=iOS Simulator,name=iPhone 16' build
+xcodebuild -project blueplanet_ios.xcodeproj -scheme blueplanet_ios -destination 'platform=iOS Simulator,name=iPhone 17' build
 ```
 
 Run all tests (unit + UI):
 ```
-xcodebuild test -project blueplanet_ios.xcodeproj -scheme blueplanet_ios -destination 'platform=iOS Simulator,name=iPhone 16'
+xcodebuild test -project blueplanet_ios.xcodeproj -scheme blueplanet_ios -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
 Run a single test (Swift Testing target, e.g. `blueplanet_iosTests`):
 ```
-xcodebuild test -project blueplanet_ios.xcodeproj -scheme blueplanet_ios -destination 'platform=iOS Simulator,name=iPhone 16' -only-testing:blueplanet_iosTests/blueplanet_iosTests/example
+xcodebuild test -project blueplanet_ios.xcodeproj -scheme blueplanet_ios -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:blueplanet_iosTests/blueplanet_iosTests/example
 ```
 
 Run a single UI test (XCTest target):
 ```
-xcodebuild test -project blueplanet_ios.xcodeproj -scheme blueplanet_ios -destination 'platform=iOS Simulator,name=iPhone 16' -only-testing:blueplanet_iosUITests/blueplanet_iosUITests/testExample
+xcodebuild test -project blueplanet_ios.xcodeproj -scheme blueplanet_ios -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:blueplanet_iosUITests/blueplanet_iosUITests/testExample
 ```
 
 Adjust `-destination` to a simulator available on this machine (`xcrun simctl list devices` to see options).
