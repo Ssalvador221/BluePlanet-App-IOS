@@ -73,6 +73,25 @@ Fica como um helper privado em `FirebaseAuthRepository`, chamado pelos dois mét
   para `LoginUseCase`, `RegisterUseCase`, `LogoutUseCase` contra repositórios fake, e para as
   transições de estado dos três ViewModels (`idle` → `loading` → `success`/`error`).
 
+## Splash screen + animação de órbita
+
+Adicionado depois da aprovação inicial do spec, a pedido do usuário.
+
+- **`PlanetOrbitView`** (componente reutilizável, sem assets — só SF Symbols/formas): um
+  "planeta" (círculo com gradiente radial) com um "foguete" (`Image(systemName:
+  "paperplane.fill")` rotacionado) orbitando ao redor, via um container que gira continuamente
+  (`rotationEffect` animado com `.linear(duration:).repeatForever(autoreverses: false)`) e o
+  foguete deslocado do centro por um raio fixo. Parametrizado por `planetDiameter`,
+  `rocketSize` e `orbitDuration` para caber tanto grande (Splash) quanto pequeno (Home).
+- **`SplashView`** (novo, `Splash/Presentation/`): `PlanetOrbitView` grande centralizada + título
+  "BluePlanet". Sem ViewModel — só um `.task` que aguarda ~1.5s (tempo mínimo pra a animação ser
+  percebida) e então sinaliza conclusão.
+- **`AppNavigationView`**: a raiz passa a ter 3 fases (`.splash`, `.home(email)`, `.auth`) em vez
+  de um bool. Fica em `.splash` até o `.task` da Splash terminar; a partir daí, decide `.home`/
+  `.auth` com a mesma checagem de `currentUserEmail()` já desenhada para persistência de sessão.
+- **`HomeView`**: ganha uma `PlanetOrbitView` pequena como cabeçalho decorativo, acima do
+  email/botão de logout.
+
 ## Fora de escopo
 
 - Feed real (a `HomeView` é só um placeholder de teste do fluxo de auth).
