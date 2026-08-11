@@ -6,7 +6,6 @@ struct LoginUseCase {
     }
 
     func execute(email: String, password: String) async throws {
-        // TODO: chamar repository.login(email: email, password: password)
-        fatalError("not implemented")
+        try await repository.login(email: email, password: password)
     }
 }

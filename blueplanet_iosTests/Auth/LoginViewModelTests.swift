@@ -1,10 +1,6 @@
 import Testing
 @testable import blueplanet_ios
 
-// Estes testes ficam desabilitados (.disabled) até LoginUseCase.execute() e
-// LoginViewModel.login() serem implementados de verdade — hoje ambos são
-// "moldes" com fatalError. Remova o trait .disabled de cada teste conforme
-// for preenchendo a lógica real.
 @MainActor
 struct LoginViewModelTests {
     final class FakeAuthRepository: AuthRepository {
@@ -15,10 +11,12 @@ struct LoginViewModelTests {
                 throw AppError.invalidCredentials
             }
         }
+        func register(email: String, password: String) async throws {}
+        func logout() async throws {}
+        func currentUserEmail() -> String? { nil }
     }
 
-    @Test(.disabled("LoginUseCase.execute() e LoginViewModel.login() ainda são moldes (fatalError) — habilite depois de implementá-los"))
-    func loginSuccessUpdatesStateToSuccess() async {
+    @Test func loginSuccessUpdatesStateToSuccess() async {
         let viewModel = LoginViewModel(
             loginUseCase: LoginUseCase(repository: FakeAuthRepository())
         )
@@ -33,8 +31,7 @@ struct LoginViewModelTests {
         }
     }
 
-    @Test(.disabled("LoginUseCase.execute() e LoginViewModel.login() ainda são moldes (fatalError) — habilite depois de implementá-los"))
-    func loginFailureUpdatesStateToError() async {
+    @Test func loginFailureUpdatesStateToError() async {
         let repository = FakeAuthRepository()
         repository.shouldSucceed = false
         let viewModel = LoginViewModel(loginUseCase: LoginUseCase(repository: repository))
