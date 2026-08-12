@@ -4,9 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project state
 
-BluePlanet iOS is a from-scratch SwiftUI recreation of an existing Android app (BluePlanet-App, Kotlin + Jetpack Compose + Clean Architecture). The scaffold — Core primitives, DI container, navigation, and the Auth/Login feature — is in place; Register, Feed, Post, and Profile are not yet implemented and should follow the same pattern (see "Architecture" below) when tackled.
-
-Some pieces are intentional "molds": `LoginUseCase.execute` (`blueplanet_ios/Auth/Domain/LoginUseCase.swift`), `FirebaseAuthRepository.login` (`blueplanet_ios/Auth/Data/FirebaseAuthRepository.swift`), and `LoginViewModel.login` (`blueplanet_ios/Auth/Presentation/LoginViewModel.swift`) currently `fatalError("not implemented")` on purpose — the project owner is implementing the real Firebase Auth integration by hand as a learning exercise. Don't "fix" these fatalErrors unless explicitly asked to implement that feature. `LoginView` (`blueplanet_ios/Auth/Presentation/LoginView.swift`) is fully implemented and functional UI, wired to the still-unimplemented `LoginViewModel`.
+BluePlanet iOS is a from-scratch SwiftUI recreation of an existing Android app (BluePlanet-App, Kotlin + Jetpack Compose + Clean Architecture). Core primitives, the DI container, navigation, and the Auth feature (Login, Register, Logout — all fully implemented, including Firebase Auth error mapping) are in place, along with a `Home` placeholder post-login screen and a `Splash` screen (orbit animation + session-restore gate). Feed, Post, and Profile are not yet implemented and should follow the same pattern (see "Architecture" below) when tackled.
 
 ## Architecture
 
@@ -15,10 +13,11 @@ MVVM + Clean Architecture organized by feature, mirroring the Android app:
 - `Core/` — cross-feature primitives: `UiState<T>` (generic loading/success/error state) and `AppError` (PT-BR user-facing error messages).
 - `DI/AppContainer.swift` — hand-wired dependency injection (no framework), injected via SwiftUI `.environment()`.
 - `Navigation/` — `AppRoute` (route enum) and `AppNavigationView` (root `NavigationStack`).
-- Each feature folder (currently only `Auth/`) has up to three layers:
+- Each feature folder has up to three layers:
   - `Domain/` — protocols and use cases, no Firebase/SwiftUI imports.
   - `Data/` — Firebase SDK implementations of the domain protocols.
   - `Presentation/` — one `@Observable` ViewModel per screen + its SwiftUI View.
+  - `Auth/` has all three layers. `Home/` and `Splash/` currently have only a `Presentation/` layer — they're simple enough (a placeholder screen, and a session-restore gate) that they don't need their own `Domain`/`Data`.
 
 ## Project structure
 

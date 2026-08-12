@@ -34,13 +34,13 @@ final class FirebaseAuthRepository: AuthRepository {
         Auth.auth().currentUser?.email
     }
 
-    private static func mapFirebaseError(_ error: Error) -> AppError {
+    static func mapFirebaseError(_ error: Error) -> AppError {
         let nsError = error as NSError
         guard let code = AuthErrorCode(rawValue: nsError.code) else {
             return .unknown(error.localizedDescription)
         }
         switch code {
-        case .wrongPassword, .userNotFound, .invalidEmail:
+        case .wrongPassword, .userNotFound, .invalidEmail, .invalidCredential, .userDisabled:
             return .invalidCredentials
         case .emailAlreadyInUse:
             return .emailAlreadyInUse
@@ -48,6 +48,11 @@ final class FirebaseAuthRepository: AuthRepository {
             return .weakPassword
         case .networkError:
             return .networkError
+        case .tooManyRequests:
+            // Rate-limiting, not connectivity — .networkError's PT-BR copy ("Sem conexão com a
+            // internet") would be misleading here, so this is deliberately mapped to .unknown
+            // rather than left to fall into the default case unhandled.
+            return .unknown(error.localizedDescription)
         default:
             return .unknown(error.localizedDescription)
         }

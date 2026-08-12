@@ -36,7 +36,7 @@ struct AppNavigationView: View {
                         path.append(.register)
                     },
                     onLoginSuccess: {
-                        phase = .home(container.authRepository.currentUserEmail() ?? "")
+                        enterHome()
                     }
                 )
                 .navigationDestination(for: AppRoute.self) { route in
@@ -45,12 +45,17 @@ struct AppNavigationView: View {
                         RegisterView(
                             viewModel: RegisterViewModel(registerUseCase: container.registerUseCase),
                             onRegisterSuccess: {
-                                phase = .home(container.authRepository.currentUserEmail() ?? "")
+                                enterHome()
                             }
                         )
                     }
                 }
             }
         }
+    }
+
+    private func enterHome() {
+        path = []
+        phase = .home(container.authRepository.currentUserEmail() ?? "")
     }
 }
