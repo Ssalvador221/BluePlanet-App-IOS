@@ -14,11 +14,12 @@ final class LoginViewModel {
     }
 
     func login() async {
-        // TODO: implementar o fluxo real:
-        // 1. state = .loading
-        // 2. try await loginUseCase.execute(email: email, password: password)
-        // 3. sucesso: state = .success(())
-        // 4. erro: state = .error((error as? AppError)?.errorDescription ?? "Erro desconhecido")
-        fatalError("not implemented")
+        state = .loading
+        do {
+            try await loginUseCase.execute(email: email, password: password)
+            state = .success(())
+        } catch {
+            state = .error((error as? AppError)?.errorDescription ?? "Erro desconhecido")
+        }
     }
 }

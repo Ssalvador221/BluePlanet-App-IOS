@@ -63,6 +63,9 @@ struct LoginView: View {
 #Preview {
     struct PreviewAuthRepository: AuthRepository {
         func login(email: String, password: String) async throws {}
+        func register(email: String, password: String) async throws {}
+        func logout() async throws {}
+        func currentUserEmail() -> String? { nil }
     }
     return LoginView(
         viewModel: LoginViewModel(loginUseCase: LoginUseCase(repository: PreviewAuthRepository())),

@@ -1,3 +1,5 @@
+.worktrees/
+
 # Xcode
 .DS_Store
 xcuserdata/
